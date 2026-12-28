@@ -3,6 +3,7 @@
 #include "LogMessage.hpp"
 #include "ConsoleSinkImpl.hpp"
 #include "ILogSink.hpp"
+#include "FileSinkImpl.hpp"
 
 int main()
 {
@@ -10,6 +11,8 @@ int main()
     // std::cout << log << '\n';
 
     sherlog::ConsoleSinkImpl console;
-    sherlog::ILogSink &sink = console;
-    sink.write(log);
+    sherlog::FileSinkImpl file{"sherlog.log"};
+
+    console.write(log);
+    file.write(log);
 }
