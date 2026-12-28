@@ -5,5 +5,5 @@
 int main()
 {
     sherlog::LogMessage log{"appName", "context", "text", sherlog::Severity::Warning};
-    std::cout << log.text() << '\n';
+    std::cout << log << '\n';
 }

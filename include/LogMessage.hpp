@@ -4,6 +4,7 @@
 #include <string>
 #include <cstdint>
 #include <chrono>
+#include <iostream>
 namespace sherlog
 {
     enum class Severity : std::uint8_t
@@ -12,7 +13,7 @@ namespace sherlog
         Warning,
         Critical,
     };
-
+    std::ostream &operator<<(std::ostream &os, Severity severity);
     class LogMessage
     {
     public:
@@ -44,6 +45,7 @@ namespace sherlog
         Severity severity_;
         Clock::time_point time_;
     };
+    std::ostream &operator<<(std::ostream &os, const LogMessage &lg);
 
 } // namespace sherlog
 
