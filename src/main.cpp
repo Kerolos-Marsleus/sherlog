@@ -1,18 +1,21 @@
-#include <iostream>
-#include <string>
-#include "LogMessage.hpp"
 #include "ConsoleSinkImpl.hpp"
-#include "ILogSink.hpp"
 #include "FileSinkImpl.hpp"
+#include "LogManager.hpp"
+
+#include <memory>
 
 int main()
 {
-    sherlog::LogMessage log{"appName", "context", "text", sherlog::Severity::Warning};
-    // std::cout << log << '\n';
+    using namespace sherlog;
 
-    sherlog::ConsoleSinkImpl console;
-    sherlog::FileSinkImpl file{"sherlog.log"};
+    LogManager manager;
+    manager.addSink(std::make_unique<ConsoleSinkImpl>());
+    manager.addSink(std::make_unique<FileSinkImpl>("sherlog.log"));
 
-    console.write(log);
-    file.write(log);
+    LogMessage hello{"test", "main", "hello", Severity::Normal};
+    manager.log(hello);
+    manager.log(LogMessage{"test", "main", "second message", Severity::Warning});
+    manager.log(LogMessage{"test", "main", "last one", Severity::Critical});
+
+    manager.flush();
 }
